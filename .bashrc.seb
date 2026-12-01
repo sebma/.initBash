@@ -202,7 +202,9 @@ case $OSTYPE in
 	linux-gnueabi)
 		type -P resize >/dev/null 2>&1 && resize
 		type -P busybox >/dev/null 2>&1 && test -r $initDir/.bash_aliases.busybox && Source $initDir/.bash_aliases.busybox
+		type -P busybox >/dev/null 2>&1 && test -r $initDir/.bash_functions.busybox && Source $initDir/.bash_functions.busybox
 		type -P toybox >/dev/null 2>&1 && test -r $initDir/.bash_aliases.toybox && Source $initDir/.bash_aliases.toybox
+		type -P toybox >/dev/null 2>&1 && test -r $initDir/.bash_functions.toybox && Source $initDir/.bash_functions.toybox
 		;;
 	linux-android)
 		getprop 2>/dev/null | grep ro.build.version.release -q && test -r $initDir/.bash_aliases.getprop && Source $initDir/.bash_aliases.getprop
