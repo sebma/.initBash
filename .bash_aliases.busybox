@@ -25,35 +25,5 @@ alias topf10="$find . -xdev -type f -size +10240k -exec busybox ls -al {} + 2>/d
 alias topf50="$find . -xdev -type f -size +10240k -exec busybox ls -al {} + 2>/dev/null | sort -nrk5 | awk '{size=\$5/2^20;sub(\" *\"\$5,sprintf(\" %10.3fM\",size));print}' | head -50 | awk '{total+=\$5;print}END{print\"=> total = \"total\" MiB\"}'"
 alias topf5="$find  . -xdev -type f -size +10240k -exec busybox ls -al {} + 2>/dev/null | sort -nrk5 | awk '{size=\$5/2^20;sub(\" *\"\$5,sprintf(\" %10.3fM\",size));print}' | head -5' | awk '{total+=\$5;print}END{print\"=> total = \"total\" MiB\"}'"
 alias topf="$find   . -xdev -type f -size +10240k -exec busybox ls -al {} + 2>/dev/null | sort -nrk5 | awk '{size=\$5/2^20;sub(\" *\"\$5,sprintf(\" %10.3fM\",size));print}' | head -n | awk '{total+=\$5;print}END{print\"=> total = \"total\" MiB\"}'"
-
-function findSeb {
-	local find="$(type -P find)"
-	local dir=$1
-	echo $dir | \grep -q "\-" && dir=. || shift
-	local args=("${@}")
-	if echo "${args[@]}" | \grep -q "\-ls"
-	then
-		args=("${args[@]/-ls/}")
-		$find $dir $firstPredicate ${args[@]} -exec busybox ls -alde {} + 2>/dev/null | awk '{
-unit=" "
-size=int($5)
-if(size==0)exponent=0
-else exponent=10*int(log(size)/(10*log(2)))
-size=size/(2**exponent)
-if(exponent==10)unit="K"
-else if(exponent==20)unit="M"
-else if(exponent==30)unit="G"
-#sub($5,sprintf("%10.3f%s",size,unit))
-sub(" *"$5,sprintf(" %10.3f%s",size,unit))
-print
-}'
-	else
-		$find $dir $firstPredicate ${args[@]}
-	fi
-}
-function topflines {
-	$find "$@" -xdev -type f -size +10240k -exec busybox ls -al {} + 2>/dev/null | sort -nrk5 | awk '{size=$5/2^20;sub(" *"$5,sprintf(" %10.3fM",size));print}' | head -n $(($LINES-4)) | awk '{total+=$5;print}END{if(total) print"=> total = "total" MiB"}'
-}
-
 set +x
 test "$debug" -gt 0 && echo "=> END of $bold${colors[blue]}$(basename ${BASH_SOURCE[0]})$normal"
