@@ -133,9 +133,9 @@ alias swapUsage='smem -t -k -s swap'
 alias swappiness='echo "$(cat /proc/sys/vm/swappiness)%"'
 alias sysInfo='paste -d" " /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_name'
 alias totalLVSize=$'awk \'/LV_/{sub("g$","",$4);total+=$4}END{print"=> Total = "total}\''
-alias topf10='$find . -xdev $findPrunePathsExpression -type f -size +10M -exec ls -l --block-size=M --time-style=+"%Y-%m-%d %T" {} \; 2>/dev/null | sort -nrk5 | head -10 | numfmt --field 5 --from=iec --to=iec-i --suffix=B'
-alias topf50='$find . -xdev $findPrunePathsExpression -type f -size +10M -exec ls -l --block-size=M --time-style=+"%Y-%m-%d %T" {} \; 2>/dev/null | sort -nrk5 | head -50 | numfmt --field 5 --from=iec --to=iec-i --suffix=B'
-alias topf5='$find . -xdev $findPrunePathsExpression -type f -size +10M -exec ls -l --block-size=M --time-style=+"%Y-%m-%d %T" {} \; 2>/dev/null | sort -nrk5 |  head -5  | numfmt --field 5 --from=iec --to=iec-i --suffix=B'
+alias topf10='$find . -xdev $findPrunePathsExpression -type f -size +10M -exec ls -l --time-style=+"%Y-%m-%d %T" {} \; 2>/dev/null | sort -nrk5 | head -10 | numfmt --field 5 --from=iec --to=iec-i --suffix=B'
+alias topf50='$find . -xdev $findPrunePathsExpression -type f -size +10M -exec ls -l --time-style=+"%Y-%m-%d %T" {} \; 2>/dev/null | sort -nrk5 | head -50 | numfmt --field 5 --from=iec --to=iec-i --suffix=B'
+alias topf5='$find . -xdev $findPrunePathsExpression -type f -size +10M -exec ls -l --time-style=+"%Y-%m-%d %T" {} \; 2>/dev/null | sort -nrk5 |  head -5  | numfmt --field 5 --from=iec --to=iec-i --suffix=B'
 alias icmptraceroute="traceroute.db -I"
 alias tcptraceroute="tcptraceroute.db"
 alias udptraceroute="traceroute.db -U"
