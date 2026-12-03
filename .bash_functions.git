@@ -42,7 +42,7 @@ function gitUpdateAllMyLocalRepos {
 	local find="$(type -P find)"
 	[ $osFamily = Darwin ] && local find=gfind
 	local dir=""
-	$find ~ -maxdepth 2 -type d -name .git 2>/dev/null | \egrep -v "/.linuxbrew/" | sort | while read dir
+	$find ~ -maxdepth 2 -type d -name .git 2>/dev/null | \egrep -v "/(.linuxbrew|.tldr)/" | sort | while read dir
 	do
 		cd $dir/..
 		echo "=> Updating <$dir> local repo. ..." >&2
