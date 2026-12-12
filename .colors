@@ -18,7 +18,7 @@ then
 		[ $trace = 1 ] && set -x
 	
 		if [ $BASH_VERSINFO -ge 4 ];then
-			# The documentation for setaf and setab can be found from the "man terminfo" command
+			# The documentation for "tput setaf" and "tput setab" can be found from the "man terminfo" command
 			export escapeChar=$'\e'
 			export blinkOff=${escapeChar}'[25m'
 			declare -A effects=( [bold]=$(tput bold) [dim]=$(tput dim) [italics]=$(tput sitm) [underlined]=$(tput smul) [blink]=$(tput blink) [reverse]=$(tput rev) [hidden]=$(tput invis) [blinkOff]=$blinkOff )
