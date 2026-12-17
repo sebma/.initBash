@@ -1,0 +1,27 @@
+# vim: set ft=sh noet:
+! declare 2>&1 | grep -wq ^colors= && [ $BASH_VERSINFO -ge 4 ] && source $initDir/.colors
+test "$debug" -gt 0 && echo "=> Running $bold${colors[blue]}$(basename ${BASH_SOURCE[0]})$normal ..."
+[ "$debug" -gt 2 ] && set -x
+
+# vim: set ft=sh noet:
+
+function podmanCheckRemoteImage {
+	local imageLocation=$1
+	podman manifest inspect $imageLocation |
+jq '
+  .manifests[]
+  | select(.platform.architecture == "amd64"
+           and .platform.os == "linux")
+  | {
+      platform,
+      annotations: {
+        "org.opencontainers.image.source",
+        "org.opencontainers.image.url",
+        "org.opencontainers.image.version"
+      }
+    }
+'
+}
+
+test "$debug" -lt 3 && set +x
+test "$debug" -gt 0 && echo "=> END of $bold${colors[blue]}$(basename ${BASH_SOURCE[0]})$normal"
