@@ -8,6 +8,13 @@ Source $initDir/.bash_functions.AV
 
 test "$debug" -gt 0 && Echo "\n=> \${BASH_SOURCE[*]} = ${BASH_SOURCE[*]}\n"
 
+function anonymize_ps1 {
+	export PS1Backup=$PS1
+	PS1='\w \$ '
+}
+function restore_ps1 {
+	PS1=$PS1Backup
+}
 function Cat {
 	local highlightCMD="command highlight -O ansi --force"
 	if [ $# = 0 ] || [ "$1" = - ];then
