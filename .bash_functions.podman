@@ -3,8 +3,6 @@
 test "$debug" -gt 0 && echo "=> Running $bold${colors[blue]}$(basename ${BASH_SOURCE[0]})$normal ..."
 [ "$debug" -gt 2 ] && set -x
 
-# vim: set ft=sh noet:
-
 function podmanCheckRemoteImage {
 	local imageLocation=$1
 	podman manifest inspect $imageLocation |
