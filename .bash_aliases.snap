@@ -4,6 +4,7 @@ test "$debug" -gt 0 && echo "=> Running $bold${colors[blue]}$(basename ${BASH_SO
 
 alias snapCleanupache='find /var/lib/snapd/cache/ -type f -exec rm -v {} +'
 alias snapCleanDisabledPackages='\snap list --all | while read snapname ver rev trk pub notes; do if [[ $notes =~ disabled ]];then $sudo snap remove $snapname --revision=$rev; fi; done'
+alias snapUpdate='\snap refresh'
 
 set +x
 test "$debug" -gt 0 && echo "=> END of $bold${colors[blue]}$(basename ${BASH_SOURCE[0]})$normal"
