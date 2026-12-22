@@ -1,6 +1,6 @@
 # vim: ft=bash noet:
 #[ -n "$ZSH_VERSION" ] && emulate -l bash
-[ ${BASH_VERSINFO[0]} = 3 ] && [ -x ~/usr/local/bin/bash ] && exec ~/usr/local/bin/bash -l
+[ ${BASH_VERSINFO[0]} -le 3 ] && [ -x ~/usr/local/bin/bash ] && exec ~/usr/local/bin/bash -l
 declare -gxr isAdmin=$( groups 2>/dev/null | \egrep -wq "sudo|adm|admin|root|wheel" && echo true || echo false)
 declare -gxr isSudoer=$(groups 2>/dev/null | \egrep -wq "sudo|adm|admin|root|wheel" && echo true || echo false)
 test $(id -u) != 0 && declare -gxr sudo=$(type -P sudo)
@@ -17,6 +17,8 @@ cd $HOME
 initDir=$HOME/$initDir
 
 #command -v termux-chroot >/dev/null 2>&1 && command -v bash 2>/dev/null | grep termux -q && termux-chroot
+
+echo $OSTYPE | grep -q android && export osFamily=Android || export osFamily=$(uname -s | cut -d' ' -f1)
 
 [ $osFamily == Linux ] && $isAdmin && export GOBIN=/usr/local/bin || export GOBIN=~/go/bin
 [ $osFamily == Darwin ] && export GOBIN=/usr/local/bin
@@ -39,8 +41,6 @@ tty -s && Debug "=> Running $bold${colors[blue]}$(basename ${BASH_SOURCE[0]})$no
 
 which fd &>/dev/null && export fd_find=fd || { which fdfind >/dev/null 2>&1 && export fd_find=fdfind; }
 which paperconf >/dev/null 2>&1 && export pageSize=$(paperconf)
-
-echo $OSTYPE | grep -q android && export osFamily=Android || export osFamily=$(uname -s | cut -d' ' -f1)
 
 function SourceProfile { test "$debug" -gt 0 && { time . "$@";echo;true; } || . "$@" ; }
 function Source { test "$debug" -gt 0 && { time . "$@";echo;true; } || . "$@" ; }
