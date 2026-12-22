@@ -1,5 +1,6 @@
 # vim: set ft=bash noet:
 
+set +x
 #ANSI color codes
 if tty -s
 then
