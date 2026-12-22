@@ -21,10 +21,8 @@ initDir=$HOME/$initDir
 echo $OSTYPE | grep -q android && export osFamily=Android || export osFamily=$(uname -s | cut -d' ' -f1)
 
 [ $osFamily == Linux ] && $isAdmin && export GOBIN=/usr/local/bin || export GOBIN=~/go/bin
-[ $osFamily == Darwin ] && export GOBIN=/usr/local/bin
-
+[ $osFamily == Darwin ] && export GOBIN=/usr/local/bin sed="command sed -E"
 [ $osFamily == Linux ] && export sed="command sed -r"
-[ $osFamily == Darwin ] && export sed="command sed -E"
 
 if tty -s;then
 	function Debug { test "$debug" -gt 0 && echo "$bold${colors[blue]}$@$normal"; }
