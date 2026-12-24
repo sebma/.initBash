@@ -18,6 +18,8 @@ if [ -x /usr/local/opt/gnu-getopt/bin/getopt ];then
 	export getopt=/usr/local/opt/gnu-getopt/bin/getopt
 fi
 
+[ -d /Applications/nmap.app/Contents/Resources/share/nmap ] && export NMAPDIR="/Applications/nmap.app/Contents/Resources/share/nmap"
+
 #Creation du .cache dans "/tmp/$USER/" ssi le lien symbolique ~/.cache existe
 cacheLinkName=.cache
 if [ -L $HOME/Library/$cacheLinkName ];then
