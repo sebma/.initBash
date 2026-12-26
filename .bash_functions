@@ -8,11 +8,11 @@ Source $initDir/.bash_functions.AV
 
 test "$debug" -gt 0 && Echo "\n=> \${BASH_SOURCE[*]} = ${BASH_SOURCE[*]}\n"
 
-function anonymize_ps1 {
+function ps1_anonymize {
 	export PS1Backup=$PS1
 	PS1='\w \$ '
 }
-function restore_ps1 {
+function ps1_restore {
 	PS1=$PS1Backup
 }
 function Cat {
