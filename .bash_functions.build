@@ -7,7 +7,7 @@ test "$debug" -gt 0 && Echo "\n=> \${BASH_SOURCE[*]} = ${BASH_SOURCE[*]}\n"
 
 type -P nproc >/dev/null 2>&1 && nproc=$(nproc) || nproc=$(getconf _NPROCESSORS_ONLN)
 myMakeOptions="-j$nproc"
-test "$make" || { type -P remake >/dev/null 2>&1 && export make="command remake $myMakeOptions" || export make="command make $myMakeOptions"; }
+test "$make" || { type -P remake >/dev/null 2>&1 && export make="$(type -P remake) $myMakeOptions" || export make="$(type -P make) $myMakeOptions"; }
 test "$install" || { type -P checkinstall >/dev/null 2>&1 && export install="command checkinstall" || export install="make install"; }
 
 function buildSourceCode {
