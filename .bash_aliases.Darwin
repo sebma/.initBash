@@ -79,6 +79,7 @@ alias wifiList="airport -s"
 alias wifiRestart='\networksetup -setairportpower $wiFiInterface off;\networksetup -setairportpower $wiFiInterface on'
 alias wifiSpeed="airport -I | awk '/lastTxRate/{print\$0\" MBit/s\"}'"
 #alias wifimac="\ifconfig $wiFiInterface | awk '/HWaddr/{print\$1\"\\t\"\$NF}'"
+alias x86-64-level='sysctl -n machdep.cpu.features machdep.cpu.leaf7_features machdep.cpu.extfeatures'
 alias xlock="\/System/Library/CoreServices/Menu\ Extras/User.menu/Contents/Resources/CGSession -suspend"
 alias ytdlInstall="brew install youtube-dl"
 alias ytdlUpdate="brew upgrade youtube-dl"
